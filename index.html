@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Bauchi — AI4ALL Community in Bauchi State, Nigeria</title>
+  <meta name="description" content="AI Bauchi is a grassroots artificial intelligence community in Bauchi State, Nigeria, founded in October 2022 around Abubakar Tafawa Balewa University (ATBU). AI4ALL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #efeae0;
+      --card: #fffdf9;
+      --ink: #17211d;
+      --muted: #54615b;
+      --accent: #0f5c45;
+      --accent-dark: #0a4231;
+      --warm: #c7622b;
+      --border: #ddd5c7;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      border: 1px solid rgba(15, 92, 69, 0.25);
+      background: rgba(15, 92, 69, 0.06);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav a { text-decoration: none; transition: color 0.15s ease; }
+    nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* Hero */
+    .hero {
+      padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--warm);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6.5vw, 5.1rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      max-width: 15ch;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 3rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .fact {
+      background: var(--card);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.15rem;
+    }
+
+    .fact span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      max-width: 48ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Mission Split */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .mission-copy p {
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      max-width: 56ch;
+    }
+
+    .mission-copy p.muted { color: var(--muted); font-size: 1rem; }
+
+    .pillars {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .pillar h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* CTA Band */
+    .cta-box {
+      background: var(--accent);
+      color: #f4f7f5;
+      border-radius: 16px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: 1.2fr auto;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .cta-box h2 { color: #fff; margin-bottom: 0.65rem; }
+    .cta-box p { color: rgba(244, 247, 245, 0.86); max-width: 52ch; }
+
+    .btn-light {
+      background: #fffdf9;
+      color: var(--accent-dark);
+    }
+    .btn-light:hover { background: var(--surface); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-inner a { text-decoration: none; }
+    .footer-inner a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .mission-grid, .cta-box { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        AI Bauchi
+        <span class="brand-tag">AI4ALL</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#join">Get involved</a></li>
+        </ul>
+      </nav>
+      <a href="https://github.com/AIBauchi" class="btn btn-primary" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Bauchi State, Nigeria · Founded October 2022</span>
+        <h1>Making artificial intelligence <em>accessible</em> to everyone.</h1>
+        <p class="hero-sub">
+          AI Bauchi is a grassroots technology community anchored around Abubakar Tafawa Balewa University (ATBU). We teach practical AI skills, build open-source tools for local languages and public infrastructure, and grow builders across Northern Nigeria.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore open-source work</a>
+          <a href="https://github.com/AIBauchi" class="btn btn-secondary" target="_blank" rel="noopener">View GitHub organization</a>
+        </div>
+
+        <div class="facts" aria-label="Community highlights">
+          <div class="fact">
+            <strong>AI4ALL</strong>
+            <span>Core motto & learning philosophy</span>
+          </div>
+          <div class="fact">
+            <strong>ATBU, Bauchi</strong>
+            <span>Student & developer community hub</span>
+          </div>
+          <div class="fact">
+            <strong>Open Source</strong>
+            <span>Local-language AI & civic mapping</span>
+          </div>
+          <div class="fact">
+            <strong>Bootcamps</strong>
+            <span>Hands-on 6- and 11-week cohorts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container mission-grid">
+        <div class="mission-copy">
+          <h2>Built in Bauchi.<br />Designed for real problems.</h2>
+          <p>
+            Started in October 2022 by Nathaniel Handan, AI Bauchi brings together students, developers, researchers, and curious beginners who want to move beyond theory and build useful systems with AI.
+          </p>
+          <p class="muted">
+            From healthcare facility mapping in Bauchi State to speech and translation tools for Hausa and Sayawa speakers, our projects focus on the people and challenges closest to home.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Practical Education</h3>
+            <p>Structured bootcamps covering Python, data structures, machine learning, and computer vision.</p>
+          </div>
+          <div class="pillar">
+            <h3>African Language Tech</h3>
+            <p>Community-driven speech synthesis, media processing, and translation tools for Hausa and Sayawa.</p>
+          </div>
+          <div class="pillar">
+            <h3>Civic Impact</h3>
+            <p>Digital mapping and data tools that support healthcare planning and local decision-making.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected open-source work</h2>
+          <p class="section-desc">
+            Explore public repositories maintained by contributors in the AI Bauchi GitHub organization.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <a class="card" href="https://github.com/AIBauchi/Bauchi-Health-Infrastructure-Map" target="_blank" rel="noopener">
+            <span class="card-meta">Civic Tech · GeoJSON</span>
+            <h3>Bauchi Health Infrastructure Map</h3>
+            <p>Interactive map of hospitals, clinics, and health facilities across Bauchi State, created for the 2024 Digital Nigeria Innovation Challenge using Azure Maps.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+
+          <a class="card" href="https://github.com/AIBauchi/AI-Powered-Hausa-Text-to-Speech-Model" target="_blank" rel="noopener">
+            <span class="card-meta">Speech AI · Hausa</span>
+            <h3>Hausa Text-to-Speech Model</h3>
+            <p>Collaborative machine learning project building natural text-to-speech synthesis tailored for the Hausa language.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+
+          <a class="card" href="https://github.com/AIBauchi/AI-POWERED-Hausa-Sayawa-Translator" target="_blank" rel="noopener">
+            <span class="card-meta">NLP · Multilingual</span>
+            <h3>Hausa–Sayawa–English Translator</h3>
+            <p>Language translation system bridging English, Hausa, and Sayawa through phased community engineering.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+
+          <a class="card" href="https://github.com/AIBauchi/HausaMediaLab" target="_blank" rel="noopener">
+            <span class="card-meta">Python Library</span>
+            <h3>HausaMediaLab</h3>
+            <p>Tools for extracting audio from video, translating text, and converting text to Hausa speech for developers and educators.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+
+          <a class="card" href="https://github.com/AIBauchi/AIBauchi-Computer-Vision-Bootcamp" target="_blank" rel="noopener">
+            <span class="card-meta">Learning · 6 Weeks</span>
+            <h3>Computer Vision Bootcamp</h3>
+            <p>Open curriculum, exercises, and resources from the AI Bauchi 6-week hands-on computer vision cohort.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+
+          <a class="card" href="https://github.com/AIBauchi/PyDS-A" target="_blank" rel="noopener">
+            <span class="card-meta">Learning · Foundations</span>
+            <h3>PyDS-A</h3>
+            <p>Community-built Python Data Structures and Algorithms library helping learners strengthen core engineering skills.</p>
+            <span class="card-link">Open repository →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" style="border-bottom: none; padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Join the next cohort or contribute a PR.</h2>
+            <p>
+              Whether you're writing your first line of Python or training speech models, there's a place for you in AI Bauchi. Browse our repositories and start collaborating today.
+            </p>
+          </div>
+          <a href="https://github.com/AIBauchi" class="btn btn-light" target="_blank" rel="noopener">Explore AI Bauchi on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 AI Bauchi · Bauchi State, Nigeria</span>
+      <span><a href="https://github.com/AIBauchi" target="_blank" rel="noopener">github.com/AIBauchi</a></span>
+    </div>
+  </footer>
+</body>
+</html>
